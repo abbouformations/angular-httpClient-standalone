@@ -1,0 +1,29 @@
+<br />
+<div class="container">
+  <table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Nom</th>
+        <th scope="col">Salaire</th>
+        <th scope="col">Fonction</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (employee of employees; track employee.id) {
+      <tr employee-detail [employee]="employee"></tr>
+      }
+      @if (isAdmin) {
+      <tr>
+        <td colspan="4">
+        <a
+          [routerLink]="['/',{ outlets: { primary: ['navbar'], contenu: ['create'] } }]"
+        >
+          Nouveau employé
+        </a>
+        </td>
+      </tr>
+    }
+    </tbody>
+  </table>
+</div>
